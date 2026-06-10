@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Battesimo di Agnese · 21 giugno 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --pink-light: #FBEAF0;
+    --pink-mid: #F4C0D1;
+    --pink-strong: #D4537E;
+    --pink-dark: #72243E;
+    --gold: #C9A96E;
+    --cream: #FDF8F4;
+    --text: #2C1A22;
+    --text-muted: #9A7080;
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1.25rem 3rem;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .header .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+  }
+
+  .header .date {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0.5rem 0 1.5rem;
+    width: 100%;
+    max-width: 260px;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: var(--pink-mid);
+  }
+  .divider span {
+    color: var(--pink-strong);
+    font-size: 16px;
+  }
+
+  .camera-wrapper {
+    width: 100%;
+    aspect-ratio: 1/1;
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--pink-light);
+    border: 1px solid var(--pink-mid);
+    margin-bottom: 1.25rem;
+  }
+
+  #video {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: none;
+  }
+
+  #photoCanvas {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: none;
+  }
+
+  .camera-placeholder {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+
+  .camera-placeholder svg { opacity: 0.35; }
+
+  .camera-placeholder p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--text-muted);
+  }
+
+  .frame-svg {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    display: none;
+  }
+
+  .controls { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+
+  .btn-row { display: flex; gap: 10px; }
+
+  button {
+    flex: 1;
+    padding: 14px 10px;
+    border-radius: 12px;
+    border: 1px solid var(--pink-mid);
+    background: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    transition: transform 0.12s, background 0.12s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:active { transform: scale(0.96); }
+
+  button.primary {
+    background: var(--pink-strong);
+    border-color: var(--pink-strong);
+    color: #fff;
+  }
+
+  button.secondary {
+    background: var(--cream);
+  }
+
+  button svg { flex-shrink: 0; }
+
+  .hint {
+    background: var(--pink-light);
+    border: 1px solid var(--pink-mid);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex; gap: 10px; align-items: flex-start;
+    line-height: 1.55;
+  }
+  .hint svg { flex-shrink: 0; margin-top: 1px; }
+
+  #step-camera .controls { display: flex; }
+  #step-preview { display: none; width: 100%; }
+  #step-preview .controls { display: flex; }
+
+  .success-badge {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--pink-strong);
+    margin-bottom: 1rem;
+  }
+
+</style>
+</head>
+<body>
+<div id="app">
+
+  <header class="header">
+    <p class="eyebrow">Il battesimo di</p>
+    <h1>Agnese</h1>
+    <p class="date">21 giugno 2026</p>
+  </header>
+
+  <div class="divider"><span>❀</span></div>
+
+  <!-- Fotocamera -->
+  <div class="camera-wrapper" id="cameraWrapper">
+    <div class="camera-placeholder" id="placeholder" onclick="startCamera()">
+      <svg width="52" height="52" fill="none" stroke="#9A7080" stroke-width="1.5" viewBox="0 0 24 24">
+        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+        <circle cx="12" cy="13" r="4"/>
+      </svg>
+      <p>tocca per aprire la fotocamera</p>
+    </div>
+    <video id="video" autoplay playsinline></video>
+    <canvas id="photoCanvas"></canvas>
+    <svg class="frame-svg" id="frameSvg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="10" width="380" height="380" rx="16" fill="none" stroke="rgba(244,192,209,0.8)" stroke-width="2" stroke-dasharray="9 6"/>
+      <text x="200" y="46" text-anchor="middle" font-size="20" fill="rgba(244,192,209,0.95)" font-family="Cormorant Garamond, Georgia, serif" font-style="italic">✦ Agnese ✦</text>
+      <text x="200" y="385" text-anchor="middle" font-size="13" fill="rgba(244,192,209,0.9)" font-family="Cormorant Garamond, Georgia, serif">21 · 06 · 2026</text>
+      <text x="24" y="52" font-size="17" fill="rgba(244,192,209,0.7)" font-family="serif">❀</text>
+      <text x="366" y="52" font-size="17" fill="rgba(244,192,209,0.7)" font-family="serif">❀</text>
+      <text x="24" y="385" font-size="17" fill="rgba(244,192,209,0.7)" font-family="serif">❀</text>
+      <text x="366" y="385" font-size="17" fill="rgba(244,192,209,0.7)" font-family="serif">❀</text>
+    </svg>
+  </div>
+
+  <!-- Step: fotocamera attiva -->
+  <div id="step-camera" style="width:100%;">
+    <div class="controls">
+      <div class="btn-row" id="rowStart">
+        <button class="primary" onclick="startCamera()">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          Attiva fotocamera
+        </button>
+      </div>
+      <div class="btn-row" id="rowSnap" style="display:none;">
+        <button class="secondary" onclick="flipCamera()" style="flex:0 0 56px; padding:14px 0;">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 7H4m0 0 3-3M4 7l3 3M4 17h16m0 0-3 3m3-3-3-3"/></svg>
+        </button>
+        <button class="primary" onclick="takePhoto()">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+          Scatta!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step: preview foto -->
+  <div id="step-preview">
+    <p class="success-badge">La foto è pronta ✦</p>
+    <div class="controls">
+      <div class="btn-row">
+        <button class="secondary" onclick="resetAll()">
+          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5m0 0 7 7m-7-7 7-7"/></svg>
+          Rifai
+        </button>
+        <button class="primary" onclick="downloadPhoto()">
+          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Scarica foto
+        </button>
+      </div>
+      <div class="hint">
+        <svg width="18" height="18" fill="none" stroke="#D4537E" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <span>Apri l'app <strong>Zoemini</strong>, seleziona la foto dalla galleria e stampa. Poi incollala nell'album di Agnese 🤍</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+let stream = null;
+let facingMode = 'user';
+let photoDataUrl = null;
+
+function showEl(id, show) {
+  document.getElementById(id).style.display = show ? (show === 'flex' ? 'flex' : 'block') : 'none';
+}
+
+async function startCamera() {
+  showEl('placeholder', false);
+  try {
+    if (stream) stream.getTracks().forEach(t => t.stop());
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode, width: { ideal: 1080 }, height: { ideal: 1080 } },
+      audio: false
+    });
+    const video = document.getElementById('video');
+    video.srcObject = stream;
+    video.style.display = 'block';
+    document.getElementById('frameSvg').style.display = 'block';
+    showEl('rowStart', false);
+    document.getElementById('rowSnap').style.display = 'flex';
+  } catch(e) {
+    showEl('placeholder', true);
+    alert('Non riesco ad accedere alla fotocamera.\nControlla i permessi nel browser.');
+  }
+}
+
+async function flipCamera() {
+  facingMode = facingMode === 'user' ? 'environment' : 'user';
+  await startCamera();
+}
+
+function takePhoto() {
+  const video = document.getElementById('video');
+  const size = 900;
+  const offscreen = document.createElement('canvas');
+  offscreen.width = size; offscreen.height = size;
+  const ctx = offscreen.getContext('2d');
+
+  const vw = video.videoWidth, vh = video.videoHeight;
+  const side = Math.min(vw, vh);
+  const sx = (vw - side) / 2, sy = (vh - side) / 2;
+  ctx.save();
+  if (facingMode === 'user') {
+    ctx.translate(size, 0); ctx.scale(-1, 1);
+  }
+  ctx.drawImage(video, sx, sy, side, side, 0, 0, size, size);
+  ctx.restore();
+
+  // Frame
+  ctx.strokeStyle = 'rgba(244,192,209,0.88)';
+  ctx.lineWidth = 4;
+  ctx.setLineDash([20, 12]);
+  roundRect(ctx, 18, 18, size-36, size-36, 22);
+  ctx.stroke(); ctx.setLineDash([]);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = 'rgba(244,192,209,0.95)';
+
+  ctx.font = 'italic 500 50px "Cormorant Garamond", Georgia, serif';
+  ctx.fillText('✦ Agnese ✦', size/2, 76);
+
+  ctx.font = '400 30px "Cormorant Garamond", Georgia, serif';
+  ctx.fillText('21 · 06 · 2026', size/2, size - 26);
+
+  ctx.font = '400 38px Georgia, serif';
+  ctx.fillText('❀', 38, 82); ctx.fillText('❀', size-38, 82);
+  ctx.fillText('❀', 38, size-24); ctx.fillText('❀', size-38, size-24);
+
+  photoDataUrl = offscreen.toDataURL('image/jpeg', 0.95);
+
+  const display = document.getElementById('photoCanvas');
+  display.width = size; display.height = size;
+  display.getContext('2d').drawImage(offscreen, 0, 0);
+
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  document.getElementById('video').style.display = 'none';
+  document.getElementById('frameSvg').style.display = 'none';
+  display.style.display = 'block';
+
+  showEl('step-camera', false);
+  document.getElementById('step-preview').style.display = 'block';
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x+r, y);
+  ctx.lineTo(x+w-r, y); ctx.arcTo(x+w, y, x+w, y+r, r);
+  ctx.lineTo(x+w, y+h-r); ctx.arcTo(x+w, y+h, x+w-r, y+h, r);
+  ctx.lineTo(x+r, y+h); ctx.arcTo(x, y+h, x, y+h-r, r);
+  ctx.lineTo(x, y+r); ctx.arcTo(x, y, x+r, y, r);
+  ctx.closePath();
+}
+
+function downloadPhoto() {
+  const a = document.createElement('a');
+  a.href = photoDataUrl;
+  a.download = 'selfie-battesimo-agnese.jpg';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+function resetAll() {
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  stream = null; photoDataUrl = null;
+  const video = document.getElementById('video');
+  video.srcObject = null; video.style.display = 'none';
+  document.getElementById('photoCanvas').style.display = 'none';
+  document.getElementById('frameSvg').style.display = 'none';
+  showEl('placeholder', true);
+  showEl('rowStart', true);
+  document.getElementById('rowSnap').style.display = 'none';
+  showEl('step-preview', false);
+  showEl('step-camera', true);
+}
+</script>
+</body>
+</html>
